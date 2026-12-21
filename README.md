@@ -43,6 +43,13 @@ The contact form:
 
 The public `info@kivotechnologies.co.ke` address uses Cloudflare Email Routing. It is a forwarding address, not a separately hosted mailbox.
 
+## Website analytics
+- A lightweight first-party tracker records page views after client-side navigation.
+- Cloudflare edge location metadata provides approximate country, region and city where available.
+- The analytics table stores page path, referring hostname, approximate location and visit time. It does not store IP addresses, names, GPS coordinates or advertising identifiers.
+- The tracker respects the browser Do Not Track signal and does not set an analytics cookie.
+- The private dashboard is available at `/insights` and requires the `ANALYTICS_DASHBOARD_KEY` Worker secret. It reports page views, not unique people.
+
 ## Deployment
 The production Worker is configured in `wrangler.jsonc`. Build and deploy with:
 ```bash
