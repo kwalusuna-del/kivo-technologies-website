@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="112" viewBox="0 0 520 112" fill="none">
+  <defs><linearGradient id="signal" x1="12" y1="8" x2="104" y2="104" gradientUnits="userSpaceOnUse"><stop stop-color="#FF6670"/><stop offset="1" stop-color="#78000A"/></linearGradient></defs>
+  <g transform="translate(4 4)">
+    <path d="M52 4 68 27 98 36 78 58 75 96 52 78 26 98 28 61 4 39 34 28 52 4Z" stroke="url(#signal)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M52 20 72 51 52 76 32 51 52 20Z" fill="url(#signal)" stroke="#FFD0D2" stroke-opacity=".75" stroke-width="1.5"/>
+    <path d="M52 4V29M98 36 67 48M75 96 59 65M26 98 40 64M4 39 37 49" stroke="#F36A73" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="52" cy="51" r="7" fill="#fff"/><circle cx="52" cy="4" r="4" fill="#FF6670"/><circle cx="98" cy="36" r="4" fill="#FF6670"/><circle cx="75" cy="96" r="4" fill="#FF6670"/><circle cx="26" cy="98" r="4" fill="#FF6670"/><circle cx="4" cy="39" r="4" fill="#FF6670"/>
+  </g>
+  <text x="132" y="60" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="48" font-weight="800" letter-spacing="8">KIVO</text>
+  <text x="136" y="88" fill="#B7AEB0" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="8">TECHNOLOGIES</text>
+</svg>
