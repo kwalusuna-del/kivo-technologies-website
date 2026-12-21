@@ -26,6 +26,11 @@ const llms = read("public/llms.txt");
 const contact = read("app/contact/page.tsx");
 const contactApi = read("app/api/contact/route.ts");
 const contactLayout = read("app/contact/layout.tsx");
+const analyticsTracker = read("components/analytics-tracker.tsx");
+const analyticsApi = read("app/api/analytics/route.ts");
+const analyticsSummary = read("app/api/analytics/summary/route.ts");
+const analyticsDashboard = read("app/insights/page.tsx");
+const analyticsMigration = read("migrations/0002_website_analytics.sql");
 const privacy = read("app/privacy/page.tsx");
 const projectPage = read("app/projects/page.tsx");
 const servicesPage = read("app/services/page.tsx");
@@ -73,7 +78,8 @@ check("contact API validates origin and input bounds", () => assert.match(contac
 check("contact API has honeypot and D1 persistence", () => assert.match(contactApi, /body\.website/) && assert.match(contactApi, /CONTACTS_DB/) && assert.match(contactApi, /INSERT INTO website_enquiries/));
 check("D1 database binding is configured", () => assert.match(wrangler, /CONTACTS_DB/) && assert.match(wrangler, /5081bd69-1c86-43eb-9861-319c9acc6930/));
 check("Cloudflare email notification binding is configured", () => assert.match(wrangler, /send_email/) && assert.match(wrangler, /CONTACT_EMAIL/));
-check("Contact notification uses KIVO sender", () => assert.match(contactApi, /from: "info@kivotechnologies[.]co[.]ke"/));
+check("Contact notification uses KIVO sender and internal destination secret", () => assert.match(contactApi, /from: "info@kivotechnologies[.]co[.]ke"/) && assert.match(contactApi, /to: cloudEnv[.]CONTACT_EMAIL_TO/));
+check("Contact notification replies to the visitor without sending to them", () => assert.match(contactApi, /replyTo: email/) && assert.doesNotMatch(contactApi, /to: email/));
 check("Notification delivery status is stored", () => assert.match(contactApi, /notification_status/) && assert.match(migration, /notification_status/));
 check("contact page has dedicated SEO metadata", () => assert.match(contactLayout, /createPageMetadata/));
 check("privacy policy reflects actual storage and contact handling", () => assert.match(privacy, /Cloudflare D1/) && assert.match(privacy, /info@kivotechnologies/));
@@ -85,6 +91,11 @@ check("motion respects reduced-motion preference", () => assert.match(css, /pref
 check("font rendering does not depend on third-party imports", () => assert.doesNotMatch(css, /@import/));
 check("static assets have immutable caching and security headers", () => assert.match(headers, /immutable/) && assert.match(headers, /X-Content-Type-Options/));
 check("D1 migration creates protected enquiry table and indexes", () => assert.match(migration, /CREATE TABLE IF NOT EXISTS website_enquiries/) && assert.match(migration, /CREATE INDEX/));
+check("Pageview analytics migration stores only path, referrer and coarse location", () => assert.match(analyticsMigration, /CREATE TABLE IF NOT EXISTS website_pageviews/) && assert.match(analyticsMigration, /country_code/) && assert.doesNotMatch(analyticsMigration, /ip_address|user_agent|latitude|longitude/i));
+check("Sitewide analytics tracker respects Do Not Track", () => assert.match(analyticsTracker, /navigator[.]doNotTrack/) && assert.match(layout, /AnalyticsTracker/));
+check("Analytics endpoint records Cloudflare country and city", () => assert.match(analyticsApi, /cf[?][.]country/) && assert.match(analyticsApi, /cf[?][.]city/) && assert.match(analyticsApi, /INSERT INTO website_pageviews/));
+check("Private analytics dashboard requires a server-side key", () => assert.match(analyticsSummary, /ANALYTICS_DASHBOARD_KEY/) && assert.match(analyticsDashboard, /api\/analytics\/summary/) && assert.match(analyticsDashboard, /type=\"password\"/));
+check("Analytics dashboard is not indexed", () => assert.match(read("app/insights/layout.tsx"), /index: false/));
 
 const failures = checks.filter((item) => !item.ok);
 console.log(`KIVO website QA: ${checks.length - failures.length}/${checks.length} passed`);
