@@ -12,7 +12,7 @@ type ContactDatabase = {
   };
 };
 type ContactEmailBinding = {
-  send: (message: { from: string; to: string; subject: string; text: string; html: string }) => Promise<{ messageId?: string }>;
+  send: (message: { from: string; to: string; replyTo?: string; subject: string; text: string; html: string }) => Promise<{ messageId?: string }>;
 };
 type ContactEnv = {
   CONTACTS_DB?: ContactDatabase;
@@ -99,14 +99,16 @@ export async function POST(request: Request) {
         await cloudEnv.CONTACT_EMAIL.send({
           from: "info@kivotechnologies.co.ke",
           to: cloudEnv.CONTACT_EMAIL_TO,
+          replyTo: email,
           subject: `New KIVO website enquiry — ${name.replace(/[\\r\\n]+/g, " ").slice(0, 70)}`,
           text: [
             "New website enquiry received by KIVO Technologies",
+            `Reply directly to: ${email}`,
             `Name: ${name}`, `Email: ${email}`, `Phone: ${phone || "Not provided"}`,
             `Company: ${company || "Not provided"}`, `Service: ${service || "Not specified"}`, "", message,
             "", `Enquiry reference: ${enquiryId}`,
           ].join("\n"),
-          html: `<div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;color:#171717"><div style="background:#0b0b0f;color:#fff;padding:24px 28px;border-bottom:4px solid #b5121b"><div style="font-size:12px;letter-spacing:4px;color:#f28a91">KIVO TECHNOLOGIES</div><h1 style="font-size:24px;margin:12px 0 0">New website enquiry</h1></div><div style="padding:26px 28px;background:#f7f7f8"><p><b>Name:</b> ${safeName}</p><p><b>Email:</b> ${safeEmail}</p><p><b>Phone:</b> ${safePhone}</p><p><b>Company:</b> ${safeCompany}</p><p><b>Service:</b> ${safeService}</p><hr style="border:0;border-top:1px solid #ddd;margin:22px 0"/><p style="font-weight:bold">Message</p><p style="line-height:1.7">${safeMessage}</p><p style="font-size:11px;color:#777;margin-top:28px">Reference: ${enquiryId}</p></div></div>`,
+          html: `<div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;color:#171717"><div style="background:#0b0b0f;color:#fff;padding:24px 28px;border-bottom:4px solid #b5121b"><div style="font-size:12px;letter-spacing:4px;color:#f28a91">KIVO TECHNOLOGIES</div><h1 style="font-size:24px;margin:12px 0 0">New website enquiry</h1></div><div style="padding:26px 28px;background:#f7f7f8"><p><b>Name:</b> ${safeName}</p><p><b>Email / reply-to:</b> ${safeEmail}</p><p><b>Phone:</b> ${safePhone}</p><p><b>Company:</b> ${safeCompany}</p><p><b>Service:</b> ${safeService}</p><hr style="border:0;border-top:1px solid #ddd;margin:22px 0"/><p style="font-weight:bold">Message</p><p style="line-height:1.7">${safeMessage}</p><p style="font-size:11px;color:#777;margin-top:28px">Reference: ${enquiryId}</p></div></div>`,
         });
         notificationSent = true;
       } catch {
