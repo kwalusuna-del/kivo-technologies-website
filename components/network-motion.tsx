@@ -11,13 +11,12 @@ const nodes = [
   { x: 320, y: 270, label: "SYSTEMS", Icon: Cpu },
   { x: 475, y: 330, label: "SECURITY", Icon: ShieldCheck },
 ];
-
 const links = [[0,1],[1,2],[0,3],[1,4],[2,5],[3,4],[4,5]] as const;
 
 export function NetworkMotion() {
   const reduce = useReducedMotion();
   return (
-    <div className="network-motion" aria-label="Animated illustration of connected fibre, network and digital systems">
+    <div className="network-motion" aria-label="Connected fibre, network and digital systems">
       <div className="network-motion-top"><span><i/> KIVO CONNECTIVITY GRID</span><span>LIVE SYSTEM MAP / 01</span></div>
       <svg className="network-svg" viewBox="0 0 560 410" role="img" aria-hidden="true">
         <defs>
@@ -26,7 +25,7 @@ export function NetworkMotion() {
         </defs>
         {links.map(([a,b],i)=>{const p=nodes[a],q=nodes[b];return <g key={i}>
           <path d={`M ${p.x} ${p.y} L ${q.x} ${q.y}`} className="network-link"/>
-          <motion.path d={`M ${p.x} ${p.y} L ${q.x} ${q.y}`} className="network-beam" initial={{pathLength:0,opacity:0}} animate={reduce?{pathLength:1,opacity:.7}:{pathLength:[0,1],opacity:[0,.9,0]}} transition={{duration:2.4,delay:i*.35,repeat:Infinity,repeatDelay:.65,ease:"easeInOut"}}/>
+          <path d={`M ${p.x} ${p.y} L ${q.x} ${q.y}`} className="network-beam" style={{animationDelay:`${i*.38}s`}}/>
         </g>})}
         {nodes.map(({x,y,label,Icon},i)=><motion.g key={label} initial={false} animate={reduce?{y:0}:{y:[0,-7,0]}} transition={{duration:3.6+i*.35,repeat:Infinity,ease:"easeInOut",delay:i*.22}}>
           <circle cx={x} cy={y} r="39" fill="url(#nodeGlow)"/>
