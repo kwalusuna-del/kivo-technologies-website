@@ -17,7 +17,7 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           padding: "72px",
           color: "#FFFFFF",
-          background: "radial-gradient(circle at 78% 28%, #4b1015 0%, #171014 36%, #09090c 76%)",
+          background: "linear-gradient(120deg, #09090c 0%, #171014 55%, #4b1015 100%)",
           fontFamily: "Arial, sans-serif",
           position: "relative",
           overflow: "hidden",
