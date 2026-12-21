@@ -16,7 +16,7 @@ This release gate complements the automated TypeScript, QA smoke-test and produc
 10. **Navigation** — verify desktop and mobile navigation use the same route set and accessible menu state.
 11. **Responsive styles** — verify breakpoint rules exist for tablet and mobile layouts.
 12. **Motion accessibility** — verify reduced-motion styles are present.
-13. **SEO metadata** — verify titles, descriptions, canonical URLs, Open Graph and Twitter metadata.
+13. **SEO metadata** — verify per-page titles, descriptions, canonical URLs, Open Graph and Twitter cards through the shared metadata helper.
 14. **Structured data** — verify Organization and WebSite JSON-LD.
 15. **Crawler discovery** — verify robots rules and sitemap routes.
 16. **AI/search discovery** — verify the public `llms.txt` contains accurate company scope and contact details.
