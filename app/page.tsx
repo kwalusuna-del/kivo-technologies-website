@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Code2, Network, MonitorCog, Workflow, BriefcaseBusiness, Check, ShieldCheck, Lightbulb, Layers3, Globe2, MoveUpRight } from "lucide-react";
 import { SectionTitle } from "@/components/section-title";
 import { Reveal } from "@/components/reveal";
+import { NetworkMotion } from "@/components/network-motion";
 
 const services=[
   {icon:Code2,title:"Digital & Web Solutions",desc:"Purpose-built websites, web applications and digital platforms that make your next idea useful, visible and ready to grow.",href:"/services/digital-solutions",number:"01"},
@@ -31,15 +32,7 @@ export default function Home(){
           <div className="hero-proof"><span className="proof-line"/><span>BUILDING TOMORROW, TODAY.</span><span className="proof-dot"/> <span>KENYA · WORKING EVERYWHERE</span></div>
         </Reveal>
         <Reveal className="hero-visual" distance={42} delay={0.16}>
-          <div className="visual-topline"><span>THE KIVO ECOSYSTEM</span><span>01 — 04</span></div>
-          <div className="visual-orbit orbit-a"/><div className="visual-orbit orbit-b"/>
-          <div className="visual-monogram">K<span>.</span></div>
-          <div className="visual-caption-main">Ideas into<br/><em>impact.</em></div>
-          <div className="visual-chip chip-one"><span className="chip-index">01</span><span>SOFTWARE & DIGITAL</span><MoveUpRight/></div>
-          <div className="visual-chip chip-two"><span className="chip-index">02</span><span>BUSINESS SYSTEMS</span><MoveUpRight/></div>
-          <div className="visual-chip chip-three"><span className="chip-index">03</span><span>NETWORKS & CONNECTIVITY</span><MoveUpRight/></div>
-          <div className="visual-chip chip-four"><span className="chip-index">04</span><span>IT INFRASTRUCTURE</span><MoveUpRight/></div>
-          <div className="visual-coordinate">KIVO / TECHNOLOGIES / EST. IN POSSIBILITY</div>
+          <NetworkMotion/>
         </Reveal>
       </div>
       <div className="hero-bottom container"><span>Technology · People · Possibility</span><span>SCROLL TO EXPLORE ↓</span></div>
