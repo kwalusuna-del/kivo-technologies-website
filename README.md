@@ -1,18 +1,17 @@
 # KIVO Technologies Website
 
-Premium corporate website for KIVO Technologies, built with Next.js App Router, React, TypeScript and Tailwind CSS.
+A premium, responsive company website for KIVO Technologies, built with Next.js App Router, React, TypeScript and Tailwind CSS and deployed to Cloudflare Workers through OpenNext.
 
-## Brand direction
+## Brand
 - **Brand:** KIVO Technologies
 - **Tagline:** Building Tomorrow, Today.
-- **Slogan:** When You Smile, We Smile.
 - **Philosophy:** Knowledge. Innovation. Vision. Opportunities.
-- **Visual identity:** midnight black, crimson red, white and silver-grey.
+- **Identity:** abstract signal/network mark, midnight black, crimson red, white and silver-grey.
 
-## Included routes
+## Website routes
 - Home, About, Services and individual service pages
 - Solutions, Projects, Contact and Quote request
-- Privacy policy and terms (drafts requiring legal/business review)
+- Privacy policy and Terms of Service
 
 ## Local development
 ```bash
@@ -21,21 +20,35 @@ npm run dev
 ```
 Open http://localhost:3000.
 
-## Validation
+## Preview the Cloudflare runtime
+```bash
+npm run preview
+```
+This builds the OpenNext output and starts a local Worker preview. Cloudflare bindings use local simulation unless configured for remote development.
+
+## Quality checks
 ```bash
 npm run typecheck
-npm run build
+npm run qa
+npm run cf:build
 ```
+The automated smoke suite checks the brand, routes, SEO metadata, structured data, crawler discovery, contact validation, D1 binding and email notification configuration. See [the 20-point release matrix](docs/website-quality-matrix.md).
 
-## Contact form delivery
-The contact API validates submissions and forwards them to a server-side webhook. Configure these deployment environment variables:
-- `CONTACT_WEBHOOK_URL`: HTTPS endpoint accepting a JSON POST.
-- `CONTACT_WEBHOOK_SECRET`: optional bearer token.
+## Contact form
+The contact form:
+- Validates and stores enquiries in a private Cloudflare D1 database.
+- Sends an internal notification through Cloudflare Email Service from `info@kivotechnologies.co.ke` to the verified destination configured in Cloudflare.
+- Uses the `CONTACTS_DB` D1 binding, `CONTACT_EMAIL` send-email binding and the Worker secret `CONTACT_EMAIL_TO`.
+- Applies same-origin checks, request-size limits, field validation and a honeypot.
 
-Until configured, the API returns a clear service-unavailable response. It does not pretend enquiries have been delivered.
+The public `info@kivotechnologies.co.ke` address uses Cloudflare Email Routing. It is a forwarding address, not a separately hosted mailbox.
 
 ## Deployment
-This is a standard Next.js application. For Cloudflare Pages, use the current Cloudflare-supported Next.js/OpenNext workflow and configure its build adapter and environment variables. Confirm the target Cloudflare project and deployment method before switching the live domain.
+The production Worker is configured in `wrangler.jsonc`. Build and deploy with:
+```bash
+npm run deploy
+```
+The Cloudflare managed build currently runs `npm run cf:build` followed by `npx wrangler deploy`.
 
 ## Content integrity
-No client names, testimonials, awards, certifications, office addresses, phone numbers or performance statistics have been invented. Add verified company contact details and approved case studies before launch. Privacy and terms pages are draft copy and need legal review.
+No client names, testimonials, awards, certifications, office addresses, phone numbers or performance statistics have been invented. The Projects page describes verified technical capabilities rather than fabricated case studies. The Privacy Policy and Terms of Service should receive legal/business review before being treated as final legal advice or contractual terms.
