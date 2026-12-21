@@ -11,6 +11,14 @@ type ContactDatabase = {
     };
   };
 };
+type ContactEmailBinding = {
+  send: (message: { from: string; to: string; subject: string; text: string; html: string }) => Promise<{ messageId?: string }>;
+};
+type ContactEnv = {
+  CONTACTS_DB?: ContactDatabase;
+  CONTACT_EMAIL?: ContactEmailBinding;
+  CONTACT_EMAIL_TO?: string;
+};
 
 const allowedOrigins = new Set([
   "https://kivotechnologies.co.ke",
@@ -19,17 +27,21 @@ const allowedOrigins = new Set([
   "http://127.0.0.1:3000",
 ]);
 
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[character] || character);
+}
+
 export async function POST(request: Request) {
   try {
     const origin = request.headers.get("origin");
     if (origin && !allowedOrigins.has(origin)) {
       return NextResponse.json({ error: "This request could not be accepted." }, { status: 403 });
     }
-
     if (!request.headers.get("content-type")?.includes("application/json")) {
       return NextResponse.json({ error: "Please submit the form using the website." }, { status: 415 });
     }
-
     const contentLength = Number(request.headers.get("content-length") || "0");
     if (contentLength > 12_000) {
       return NextResponse.json({ error: "Your message is too large. Please shorten it and try again." }, { status: 413 });
@@ -43,10 +55,8 @@ export async function POST(request: Request) {
     const service = String(body.service || "").trim();
     const message = String(body.message || "").trim();
 
-    // Honeypot: silently accept bots without storing their submissions.
-    if (String(body.website || "").trim()) {
-      return NextResponse.json({ ok: true });
-    }
+    // Silently accept bot submissions without storing them.
+    if (String(body.website || "").trim()) return NextResponse.json({ ok: true });
 
     if (!name || name.length > 100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
         email.length > 254 || phone.length > 30 || company.length > 120 ||
@@ -55,17 +65,49 @@ export async function POST(request: Request) {
     }
 
     const { env } = getCloudflareContext();
-    const db = (env as unknown as { CONTACTS_DB?: ContactDatabase }).CONTACTS_DB;
+    const cloudEnv = env as unknown as ContactEnv;
+    const db = cloudEnv.CONTACTS_DB;
     if (!db) {
       return NextResponse.json({ error: "The enquiry service is temporarily unavailable. Please try again shortly." }, { status: 503 });
     }
 
+    const enquiryId = crypto.randomUUID();
     await db.prepare(
-      `INSERT INTO website_enquiries (name, email, phone, company, service, message)
-       VALUES (?, ?, ?, ?, ?, ?)`
-    ).bind(name, email, phone, company, service, message).run();
+      `INSERT INTO website_enquiries (id, name, email, phone, company, service, message, notification_status)
+       VALUES (?, ?, ?, ?, ?, ?, ?, 'pending')`
+    ).bind(enquiryId, name, email, phone, company, service, message).run();
 
-    return NextResponse.json({ ok: true, message: "Your enquiry has been securely recorded." }, { status: 201 });
+    let notificationSent = false;
+    if (cloudEnv.CONTACT_EMAIL && cloudEnv.CONTACT_EMAIL_TO) {
+      const safeName = escapeHtml(name);
+      const safeEmail = escapeHtml(email);
+      const safePhone = escapeHtml(phone || "Not provided");
+      const safeCompany = escapeHtml(company || "Not provided");
+      const safeService = escapeHtml(service || "Not specified");
+      const safeMessage = escapeHtml(message).replace(/\n/g, "<br/>");
+      try {
+        await cloudEnv.CONTACT_EMAIL.send({
+          from: "info@kivotechnologies.co.ke",
+          to: cloudEnv.CONTACT_EMAIL_TO,
+          subject: `New KIVO website enquiry — ${name.slice(0, 70)}`,
+          text: [
+            "New website enquiry received by KIVO Technologies",
+            `Name: ${name}`, `Email: ${email}`, `Phone: ${phone || "Not provided"}`,
+            `Company: ${company || "Not provided"}`, `Service: ${service || "Not specified"}`, "", message,
+            "", `Enquiry reference: ${enquiryId}`,
+          ].join("\n"),
+          html: `<div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;color:#171717"><div style="background:#0b0b0f;color:#fff;padding:24px 28px;border-bottom:4px solid #b5121b"><div style="font-size:12px;letter-spacing:4px;color:#f28a91">KIVO TECHNOLOGIES</div><h1 style="font-size:24px;margin:12px 0 0">New website enquiry</h1></div><div style="padding:26px 28px;background:#f7f7f8"><p><b>Name:</b> ${safeName}</p><p><b>Email:</b> ${safeEmail}</p><p><b>Phone:</b> ${safePhone}</p><p><b>Company:</b> ${safeCompany}</p><p><b>Service:</b> ${safeService}</p><hr style="border:0;border-top:1px solid #ddd;margin:22px 0"/><p style="font-weight:bold">Message</p><p style="line-height:1.7">${safeMessage}</p><p style="font-size:11px;color:#777;margin-top:28px">Reference: ${enquiryId}</p></div></div>`,
+        });
+        notificationSent = true;
+      } catch {
+        notificationSent = false;
+      }
+    }
+
+    await db.prepare("UPDATE website_enquiries SET notification_status = ? WHERE id = ?")
+      .bind(notificationSent ? "sent" : "failed", enquiryId).run();
+
+    return NextResponse.json({ ok: true, notificationSent }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "We could not record your enquiry just now. Please try again." }, { status: 500 });
   }
