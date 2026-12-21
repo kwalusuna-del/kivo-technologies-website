@@ -21,6 +21,9 @@ export async function POST(request: Request) {
     const { env } = getCloudflareContext();
     const cloudEnv = env as unknown as AnalyticsEnv;
     const expected = cloudEnv.ANALYTICS_DASHBOARD_KEY;
+    const origin = request.headers.get("origin");
+    const requestOrigin = new URL(request.url).origin;
+    if (origin && origin !== requestOrigin) return NextResponse.json({ error: "Access denied." }, { status: 403 });
     if (!expected) return NextResponse.json({ error: "Analytics access is not configured." }, { status: 503 });
 
     const raw = await request.text();
