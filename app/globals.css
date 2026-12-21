@@ -81,7 +81,7 @@
 .footer .brand-logo{width:170px;height:68px}
 .nav.scrolled{background:rgba(18,18,21,.92);box-shadow:0 8px 35px rgba(0,0,0,.2)}
 /* Premium motion language: confident, smooth, and never distracting */
-.hero-visual{animation:hero-visual-arrive 1.1s cubic-bezier(.2,.8,.2,1) both}
+.hero-visual{animation:none}
 .visual-chip{animation:chip-float 6s ease-in-out infinite}
 .chip-two{animation-delay:-1.4s}.chip-three{animation-delay:-2.8s}.chip-four{animation-delay:-4.2s}
 .orbit-a{animation:orbit-breathe 7s ease-in-out infinite}
