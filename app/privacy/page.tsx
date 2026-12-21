@@ -1,5 +1,5 @@
 import { createPageMetadata } from "@/lib/seo";
-export const metadata = { title: "Privacy Policy", description: "How KIVO Technologies collects, uses, stores and protects information submitted through its website.", alternates: { canonical: "/privacy" } };
+export const metadata = createPageMetadata("Privacy Policy", "How KIVO Technologies collects, uses, stores and protects information submitted through its website.", "/privacy");
 
 export default function Privacy() {
   return <main>
