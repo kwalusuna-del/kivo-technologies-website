@@ -25,7 +25,7 @@ export default function OpenGraphImage() {
         <div style={{ position: "absolute", right: "-110px", top: "-190px", width: "620px", height: "620px", border: "1px solid rgba(255,255,255,.13)", borderRadius: "50%", display: "flex" }} />
         <div style={{ position: "absolute", right: "-30px", top: "-110px", width: "460px", height: "460px", border: "1px solid rgba(181,18,27,.55)", borderRadius: "50%", display: "flex" }} />
         <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-          <div style={{ width: "72px", height: "72px", borderRadius: "16px", background: "#B5121B", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "54px", fontWeight: 900 }}>K</div>
+          <div style={{ width: "72px", height: "72px", borderRadius: "22px", background: "linear-gradient(145deg,#ef5964,#650008)", display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid rgba(255,255,255,.3)" }}><div style={{ width: "34px", height: "34px", border: "2px solid white", transform: "rotate(45deg)", display: "flex", alignItems: "center", justifyContent: "center" }}><div style={{ width: "9px", height: "9px", borderRadius: "50%", background: "white" }} /></div></div>
           <div style={{ display: "flex", flexDirection: "column", fontSize: "34px", fontWeight: 800, letterSpacing: "5px" }}>
             KIVO
             <span style={{ fontSize: "13px", letterSpacing: "6px", color: "#c8c1c1", marginTop: "3px" }}>TECHNOLOGIES</span>
