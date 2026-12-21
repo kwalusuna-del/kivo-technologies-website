@@ -3,11 +3,11 @@ import { ArrowUpRight, Cable, Network, RadioTower, Router, Activity, ShieldCheck
 import { Reveal } from "@/components/reveal";
 import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Networking & Fibre Infrastructure",
-  description: "Explore KIVO Technologies networking capabilities, including fibre infrastructure, structured cabling, wireless networks, routing and network support in Kenya.",
-  alternates: { canonical: "/projects" },
-};
+export const metadata = createPageMetadata(
+  "Networking & Fibre Infrastructure",
+  "Explore KIVO Technologies networking capabilities, including fibre infrastructure, structured cabling, wireless networks, routing and network support in Kenya.",
+  "/projects"
+);
 
 const capabilities = [
   { icon: Cable, number: "01", title: "Fibre-optic infrastructure", text: "Fibre route planning, FTTH and business connectivity installations, cable handling, splicing, closures and optical fault investigation." },
