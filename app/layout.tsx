@@ -75,8 +75,8 @@ const structuredData = {
       "@id": `${siteUrl}/#organization`,
       name: siteName,
       url: siteUrl,
-      logo: `${siteUrl}/kivo-logo.svg`,
-      image: `${siteUrl}/kivo-logo.svg`,
+      logo: `${siteUrl}/kivo-logo.png`,
+      image: `${siteUrl}/kivo-logo.png`,
       slogan: "Building Tomorrow, Today.",
       description:
         "A technology company providing software development, IT solutions, business systems, networking infrastructure and digital innovation.",
