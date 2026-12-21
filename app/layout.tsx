@@ -11,10 +11,12 @@ const siteDescription =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "KIVO Technologies | Software, IT & Networking Solutions",
+    default: "KIVO Technologies | Software, IT & Network Engineering in Kenya",
     template: "%s | KIVO Technologies",
   },
   description: siteDescription,
+  alternates: { canonical: "/" },
+  formatDetection: { email: false, address: false, telephone: false },
   applicationName: siteName,
   category: "technology",
   keywords: [
@@ -40,8 +42,8 @@ export const metadata: Metadata = {
     locale: "en_KE",
     url: siteUrl,
     siteName,
-    title: "KIVO Technologies | Building Tomorrow, Today",
-    description: siteDescription,
+    title: "KIVO Technologies — Building Tomorrow, Today",
+    description: "Software, business systems, IT support and fibre & network engineering. Practical technology that moves Kenyan businesses forward.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "KIVO Technologies — Building Tomorrow, Today" }],
   },
   twitter: {
