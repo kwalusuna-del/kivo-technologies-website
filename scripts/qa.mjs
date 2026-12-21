@@ -10,6 +10,7 @@ function check(name, fn) {
 
 const pkg = JSON.parse(read("package.json"));
 const nextConfig = read("next.config.mjs");
+const seoHelper = read("lib/seo.ts");
 const home = read("app/page.tsx");
 const motion = read("components/network-motion.tsx");
 const brand = read("components/brand-symbol.tsx");
@@ -55,6 +56,8 @@ check("brand lockup asset is available for search metadata", () => assert.match(
 check("footer uses the abstract brand symbol", () => assert.match(footer, /BrandSymbol/));
 check("verified public email appears in footer", () => assert.match(footer, /info@kivotechnologies\.co\.ke/));
 check("canonical site metadata is configured", () => assert.match(layout, /alternates: \{ canonical: "\/" \}/));
+check("page-specific Open Graph and Twitter metadata helper exists", () => assert.match(seoHelper, /openGraph:/) && assert.match(seoHelper, /twitter:/) && assert.match(seoHelper, /canonical: path/));
+check("home and dynamic service pages use page-specific metadata", () => assert.match(home, /createPageMetadata/) && assert.match(serviceDetail, /createPageMetadata/));
 check("Organization and WebSite structured data are present", () => assert.match(layout, /Organization/) && assert.match(layout, /WebSite/));
 check("robots exposes sitemap and blocks API routes", () => assert.match(robots, /sitemap/) && assert.match(robots, /\/api\//));
 check("sitemap includes contact and networking portfolio", () => assert.match(sitemap, /contact/) && assert.match(sitemap, /projects/));
