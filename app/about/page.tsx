@@ -1,3 +1,4 @@
+import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";import {ArrowUpRight,Check,Compass,Target,HeartHandshake,Lightbulb} from "lucide-react";import {SectionTitle} from "@/components/section-title";
 import { BrandSymbol } from "@/components/brand-symbol";
 export const metadata = { title: "About Us", description: "Learn about KIVO Technologies, our purpose, vision and customer-first approach to technology.", alternates: { canonical: "/about" } };
