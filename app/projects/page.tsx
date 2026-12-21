@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Cable, Network, RadioTower, Router, Activity, ShieldCheck, Waypoints } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = {
   title: "Networking & Fibre Infrastructure",
