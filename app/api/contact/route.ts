@@ -36,7 +36,8 @@ function escapeHtml(value: string) {
 export async function POST(request: Request) {
   try {
     const origin = request.headers.get("origin");
-    if (origin && !allowedOrigins.has(origin)) {
+    const requestOrigin = new URL(request.url).origin;
+    if (origin && origin !== requestOrigin && !allowedOrigins.has(origin)) {
       return NextResponse.json({ error: "This request could not be accepted." }, { status: 403 });
     }
     if (!request.headers.get("content-type")?.includes("application/json")) {
