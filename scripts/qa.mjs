@@ -9,6 +9,7 @@ function check(name, fn) {
 }
 
 const pkg = JSON.parse(read("package.json"));
+const nextConfig = read("next.config.mjs");
 const home = read("app/page.tsx");
 const motion = read("components/network-motion.tsx");
 const brand = read("components/brand-symbol.tsx");
@@ -34,6 +35,8 @@ const headers = read("public/_headers");
 
 check("Cloudflare production build script exists", () => assert.ok(pkg.scripts["cf:build"]));
 check("repeatable QA script is registered", () => assert.equal(pkg.scripts.qa, "node scripts/qa.mjs"));
+check("local Cloudflare bindings are enabled in Next dev", () => assert.match(nextConfig, /initOpenNextCloudflareForDev/));
+check("local Worker preview script is available", () => assert.match(pkg.scripts.preview, /opennextjs-cloudflare preview/));
 check("homepage has a clear primary proposition", () => assert.match(home, /Make room for/));
 check("homepage presents the complete service mix", () => assert.match(home, /Connectivity & Networking/) && assert.match(home, /Digital & Web Solutions/));
 check("homepage has a contact conversion path", () => assert.match(home, /href="\/contact"/));
