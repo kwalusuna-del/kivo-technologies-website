@@ -47,7 +47,13 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Your message is too large. Please shorten it and try again." }, { status: 413 });
     }
 
-    const body = await request.json() as Record<string, unknown>;
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > 12_000) {
+      return NextResponse.json({ error: "Your message is too large. Please shorten it and try again." }, { status: 413 });
+    }
+    let body: Record<string, unknown>;
+    try { body = JSON.parse(rawBody) as Record<string, unknown>; }
+    catch { return NextResponse.json({ error: "Invalid form data. Please try again." }, { status: 400 }); }
     const name = String(body.name || "").trim();
     const email = String(body.email || "").trim().toLowerCase();
     const phone = String(body.phone || "").trim();
@@ -89,7 +95,7 @@ export async function POST(request: Request) {
         await cloudEnv.CONTACT_EMAIL.send({
           from: "info@kivotechnologies.co.ke",
           to: cloudEnv.CONTACT_EMAIL_TO,
-          subject: `New KIVO website enquiry — ${name.slice(0, 70)}`,
+          subject: `New KIVO website enquiry — ${name.replace(/[\\r\\n]+/g, " ").slice(0, 70)}`,
           text: [
             "New website enquiry received by KIVO Technologies",
             `Name: ${name}`, `Email: ${email}`, `Phone: ${phone || "Not provided"}`,
