@@ -12,7 +12,7 @@ const services=[
 ];
 const steps=[["01","Discover","We listen, ask the right questions and understand the people, processes and goals behind the challenge."],["02","Strategize","We shape a practical direction, scope and solution around what matters most."],["03","Design","We create clear, considered experiences and systems that are useful and intuitive."],["04","Develop","We build, configure and test with care, keeping quality and usability in focus."],["05","Deliver","We hand over thoughtfully and remain available to support the next steps."]];
 
-export default function Home(){
+export const metadata = {\n  title: "Technology Solutions for Businesses in Kenya",\n  description: "Discover KIVO Technologies — software development, business systems, IT support and networking solutions that help Kenyan businesses move forward.",\n};\n\nexport default function Home(){
   return <main className="site-shell">
     <section className="hero hero-reimagined">
       <div className="hero-grid-glow" aria-hidden="true"/>
