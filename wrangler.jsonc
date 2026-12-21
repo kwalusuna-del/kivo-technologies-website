@@ -18,7 +18,8 @@
     {
       "binding": "CONTACTS_DB",
       "database_name": "kivo-website-contact",
-      "database_id": "5081bd69-1c86-43eb-9861-319c9acc6930"
+      "database_id": "5081bd69-1c86-43eb-9861-319c9acc6930",
+      "migrations_dir": "migrations"
     }
   ]
 }
