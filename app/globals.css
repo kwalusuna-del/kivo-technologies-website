@@ -66,7 +66,9 @@
 @media(prefers-reduced-motion:reduce){.orbit-b{animation:none}}
 
 
-/* Official KIVO logo */
-.brand-logo{display:block;width:clamp(118px,13vw,158px);height:52px;object-fit:contain;object-position:left center;flex:none}
-.footer .brand-logo{width:150px;height:58px}
-@media(max-width:680px){.brand-logo{width:116px;height:46px}.footer .brand-logo{width:140px;height:54px}}
+
+
+/* Official KIVO logo: transparent white artwork, sized as one complete lockup. */
+.brand-logo{display:block;width:148px;height:64px;object-fit:contain;object-position:left center;flex:none}
+.footer .brand-logo{width:164px;height:76px}
+@media(max-width:680px){.brand-logo{width:124px;height:54px}.footer .brand-logo{width:148px;height:66px}}
