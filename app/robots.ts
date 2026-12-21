@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/_next/"],
+      disallow: ["/api/"],
     },
     sitemap: "https://kivotechnologies.co.ke/sitemap.xml",
     host: "https://kivotechnologies.co.ke",
