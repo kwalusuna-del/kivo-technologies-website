@@ -27,8 +27,7 @@
       "name": "CONTACT_EMAIL",
       "allowed_sender_addresses": [
         "info@kivotechnologies.co.ke"
-      ],
-      "remote": true
+      ]
     }
   ]
 }
