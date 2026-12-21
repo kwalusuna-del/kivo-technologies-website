@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   description: "KIVO Technologies empowers businesses and individuals through software development, business systems, IT services, networking infrastructure and digital innovation in Kenya.",
   alternates: { canonical: "/" },
   openGraph: { type: "website", url: "https://kivotechnologies.co.ke", siteName: "KIVO Technologies", title: "KIVO Technologies | Building Tomorrow, Today", description: "Technology that moves your world forward." },
+  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+  twitter: { card: "summary_large_image", title: "KIVO Technologies | Building Tomorrow, Today", description: "Technology that moves your world forward." },
   robots: { index: true, follow: true }
 };
 
