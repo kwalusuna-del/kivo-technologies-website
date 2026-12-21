@@ -33,7 +33,7 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", maxWidth: "850px" }}>
           <div style={{ color: "#ef777e", fontSize: "18px", letterSpacing: "5px", marginBottom: "22px" }}>KNOWLEDGE · INNOVATION · VISION · OPPORTUNITIES</div>
-          <div style={{ fontSize: "68px", lineHeight: 1.08, fontWeight: 800, letterSpacing: "-2px" }}>Building Tomorrow,<br />Today.</div>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: "68px", lineHeight: 1.08, fontWeight: 800, letterSpacing: "-2px" }}><span>Building Tomorrow,</span><span>Today.</span></div>
           <div style={{ fontSize: "25px", color: "#c8c1c1", marginTop: "25px" }}>Software · Business Systems · IT · Networking</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: "17px", color: "#aaa1a1", letterSpacing: "2px" }}>
