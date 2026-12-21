@@ -188,3 +188,75 @@
 @media(max-width:760px){.hero-reimagined{min-height:auto;padding:145px 0 90px}.hero-layout{gap:18px}.hero-reimagined .display{font-size:clamp(3.15rem,13vw,5.2rem)}.hero-visual{min-height:380px}.network-motion{min-height:370px;transform:none}.network-svg{inset:10% 0 8%;width:100%;height:82%}.network-status-card{left:14px;bottom:42px;padding:10px}.network-coordinate{right:12px;bottom:15px}.network-motion-top{left:14px;right:14px;font-size:7px}.brand-symbol{width:37px;height:37px}.brand-wordmark{font-size:17px}.manifesto-symbol{width:180px;height:180px}}
 @media(max-width:480px){.hero-reimagined .hero-proof{flex-wrap:wrap;line-height:1.7}.hero-visual{min-height:330px}.network-motion{min-height:330px}.network-status-card small{font-size:7px}.network-coordinate{font-size:6px}.network-node-label{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.network-beam,.manifesto-symbol{animation:none!important}}
+
+
+/* Contact page — the fibre / core / cloud signal system. */
+.contact-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 83% 42%,rgba(181,18,27,.22),transparent 40%),linear-gradient(120deg,#0a0a0c,#10090b)}
+.contact-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.035) 50%,transparent 70%);transform:translateX(-100%);animation:contactSweep 9s ease-in-out infinite}
+.contact-hero-layout{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,.92fr);align-items:center;gap:38px}
+.contact-hero-layout>div:first-child{position:relative;z-index:2}
+.contact-hero-layout h1{font-size:clamp(3rem,6vw,5.6rem);margin:20px 0}
+.contact-hero-layout p{max-width:610px;color:#b7b4bb;line-height:1.85;font-size:16px}
+.contact-hero-proof{display:flex;align-items:center;gap:12px;margin-top:32px;color:#a19aa0;font-size:8px;letter-spacing:.16em}
+.contact-hero-proof i{width:22px;height:1px;background:#b5121b}
+.contact-network-stage{position:relative;min-width:0;isolation:isolate;animation:heroFrameIn 1s cubic-bezier(.2,.8,.2,1) both}
+.contact-network-stage .network-motion{position:relative;inset:auto;width:100%;max-width:none;min-height:410px;transform:none;animation:none}
+.contact-network-stage .network-svg{inset:8% 2% 6%;width:96%;height:86%}
+.contact-form-card{background:linear-gradient(145deg,#151518,#0b0b0e);box-shadow:0 28px 90px rgba(0,0,0,.25)}
+.contact-form-card .field input,.contact-form-card .field select,.contact-form-card .field textarea{border-radius:2px;transition:border-color .25s,box-shadow .25s,background .25s}
+.contact-form-card .field input:focus,.contact-form-card .field select:focus,.contact-form-card .field textarea:focus{border-color:#e14c57;box-shadow:0 0 0 3px rgba(181,18,27,.12);background:#141014}
+.contact-form-card .btn{min-width:190px}
+@keyframes contactSweep{0%,22%{transform:translateX(-100%)}72%,100%{transform:translateX(100%)}}
+
+/* Private analytics dashboard. */
+.insights-page{min-height:100vh;padding:132px 24px 70px;background:radial-gradient(ellipse at 85% 10%,rgba(181,18,27,.18),transparent 34%),#09090b}
+.insights-shell{width:min(1120px,100%);margin:0 auto}
+.insights-topline,.insights-toolbar,.insights-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;color:#8f8c94;font-size:9px;letter-spacing:.17em}
+.insights-topline span:first-child,.insights-toolbar>span{display:flex;align-items:center;gap:9px;color:#e5dfe2}
+.insights-topline svg{color:#e45b63}
+.insights-heading{max-width:700px;margin:76px 0 42px}
+.insights-heading h1{font-size:clamp(3rem,7vw,5.7rem);margin:17px 0}
+.insights-heading p{max-width:650px;color:#aaa5ad;line-height:1.8}
+.insights-access{width:min(460px,100%);padding:32px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(145deg,#171518,#0e0d10);box-shadow:0 25px 80px rgba(0,0,0,.32)}
+.insights-lock{width:48px;height:48px;display:grid;place-items:center;color:#ef6871;background:rgba(181,18,27,.15);border:1px solid rgba(181,18,27,.3)}
+.insights-access h2{font-size:22px;margin:22px 0 8px}
+.insights-access p{font-size:13px;line-height:1.7;color:#a9a5ac}
+.insights-access label{display:block;margin:24px 0 8px;color:#d4d0d5;font-size:11px}
+.insights-access input{width:100%;padding:14px;background:#09090b;color:#fff;border:1px solid rgba(255,255,255,.16);outline:none}
+.insights-access input:focus{border-color:#d94a55;box-shadow:0 0 0 3px rgba(181,18,27,.12)}
+.insights-access .btn{width:100%;margin-top:18px}
+.insights-error{color:#ff8a92!important}
+.insights-dashboard{display:grid;gap:18px}
+.insights-toolbar{padding:15px 18px;border:1px solid var(--line);background:#101013}
+.insights-toolbar .status-pulse{margin-right:2px}
+.insights-refresh{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;color:#e7e1e4;background:#17171b;border:1px solid var(--line);cursor:pointer;font-size:11px}
+.insights-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.insights-metric{padding:22px;border:1px solid var(--line);background:linear-gradient(145deg,#17171a,#0e0e11)}
+.insights-metric span{display:block;color:#aaa5ad;font-size:11px}
+.insights-metric strong{display:block;margin-top:13px;color:#fff;font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.05em}
+.insights-panels{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.insights-panel{padding:24px;border:1px solid var(--line);background:linear-gradient(145deg,#151518,#0d0d10);min-width:0}
+.insights-panel h2{display:flex;align-items:center;gap:10px;margin:0 0 20px;font-size:15px}
+.insights-panel h2 svg{color:#e45b63}
+.insights-panel h2 small{margin-left:auto;color:#85818a;font-size:9px;font-weight:500;letter-spacing:.08em}
+.insights-location{display:flex;align-items:center;gap:13px;padding:13px 0;border-top:1px solid rgba(255,255,255,.07)}
+.insights-rank{color:#e45b63;font-size:9px;letter-spacing:.08em}
+.insights-location-name{display:grid;gap:4px;flex:1;min-width:0}
+.insights-location-name b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e9e6e9;font-size:12px}
+.insights-location-name small{color:#8e8991;font-size:10px}
+.insights-location>strong,.insights-page-row strong{font-size:12px;color:#fff;font-variant-numeric:tabular-nums}
+.insights-page-row{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.07);font-size:11px}
+.insights-page-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c5c0c7}
+.insights-empty{color:#99939c;font-size:12px;line-height:1.7}
+.insights-trend{min-height:260px}
+.insights-bars{height:180px;display:flex;align-items:flex-end;gap:8px;padding-top:12px}
+.insights-bar-column{height:100%;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px}
+.insights-bar-column strong{font-size:9px;color:#bdb7bf;font-variant-numeric:tabular-nums}
+.insights-bar-column span{width:min(100%,28px);min-height:3px;background:linear-gradient(180deg,#f06a73,#8b0000);box-shadow:0 0 18px rgba(181,18,27,.18);border-radius:2px 2px 0 0;animation:barRise .8s cubic-bezier(.2,.8,.2,1) both}
+.insights-bar-column small{font-size:8px;color:#85808a}
+.insights-footnote{color:#8e8991;font-size:10px;line-height:1.7}
+.insights-bottom{margin-top:75px;padding-top:22px;border-top:1px solid var(--line)}
+@keyframes barRise{from{transform:scaleY(.15);transform-origin:bottom;opacity:.3}to{transform:scaleY(1);transform-origin:bottom;opacity:1}}
+@media(max-width:900px){.contact-hero-layout{grid-template-columns:1fr;gap:30px}.contact-network-stage{max-width:650px;width:100%;margin-inline:auto}.insights-panels{grid-template-columns:1fr}}
+@media(max-width:680px){.contact-network-stage .network-motion{min-height:350px}.contact-hero-layout h1{font-size:clamp(2.8rem,12vw,4.5rem)}.contact-hero-proof{flex-wrap:wrap;line-height:1.7}.insights-page{padding:115px 16px 50px}.insights-heading{margin:52px 0 32px}.insights-metrics{grid-template-columns:repeat(2,1fr)}.insights-metric{padding:17px}.insights-access{padding:23px}.insights-panel{padding:18px}.insights-bars{gap:4px}.insights-bar-column small{font-size:7px}.insights-topline,.insights-toolbar,.insights-bottom{font-size:7px;letter-spacing:.1em}}
+@media(prefers-reduced-motion:reduce){.contact-hero:after,.contact-network-stage,.insights-bar-column span{animation:none!important}}
