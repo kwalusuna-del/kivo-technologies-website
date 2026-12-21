@@ -62,6 +62,7 @@ check("verified public email appears in footer", () => assert.match(footer, /inf
 check("canonical site metadata is configured", () => assert.match(layout, /alternates: \{ canonical: "\/" \}/));
 check("page-specific Open Graph and Twitter metadata helper exists", () => assert.match(seoHelper, /openGraph:/) && assert.match(seoHelper, /twitter:/) && assert.match(seoHelper, /canonical: path/));
 check("all key routes use page-specific social metadata", () => [home, about, servicesPage, solutionsPage, projectPage, contactLayout, quotePage, privacy, termsPage, serviceDetail].every((page) => page.includes("createPageMetadata")));
+check("homepage exports exactly one metadata object", () => assert.equal((home.match(/export const metadata/g) || []).length, 1));
 check("Organization and WebSite structured data are present", () => assert.match(layout, /Organization/) && assert.match(layout, /WebSite/));
 check("robots exposes sitemap and blocks API routes", () => assert.match(robots, /sitemap/) && assert.match(robots, /\/api\//));
 check("sitemap includes contact and networking portfolio", () => assert.match(sitemap, /contact/) && assert.match(sitemap, /projects/));
