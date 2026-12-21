@@ -146,3 +146,46 @@
 @media(max-width:760px){.hero-visual{height:440px}.network-svg{inset:10% 0 8%;width:100%;height:82%}.network-status-card{left:14px;bottom:48px;padding:10px}.network-status-card small{font-size:8px}.network-coordinate{right:12px;bottom:18px;font-size:6px}.network-motion-top{left:14px;right:14px;font-size:7px}.networking-approach-grid{grid-template-columns:1fr}.networking-note{align-items:flex-start;flex-direction:column;padding:25px}}
 @media(max-width:560px){.network-capability-grid{grid-template-columns:1fr}.network-capability-card{min-height:210px}.network-svg{transform:scale(.94);transform-origin:center}.network-status-card{bottom:44px}.network-coordinate{font-size:6px;letter-spacing:.08em}.networking-hero-tags span{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.hero-visual,.network-motion:before,.networking-hero-glow,.hero-visual:after{animation:none!important}.service-card,.feature-card,.network-capability-card,.process-step,.btn{transition:none!important}}
+
+
+/* KIVO / Signal architecture visual system */
+.brand{gap:12px}.brand-symbol{width:43px;height:43px;flex:none;color:#e84b56;filter:drop-shadow(0 0 13px rgba(232,75,86,.28))}
+.brand-wordmark{display:grid;gap:2px;font:800 19px/1 Manrope,sans-serif;letter-spacing:.11em;color:#fff}
+.brand-wordmark span{font:700 8px/1.4 'DM Sans',sans-serif;letter-spacing:.34em;color:#b7aeb0}
+.nav{height:88px}.nav.scrolled{background:rgba(7,7,9,.9);backdrop-filter:blur(22px)}
+.hero-reimagined{min-height:830px;padding:158px 0 110px;background:radial-gradient(ellipse at 76% 43%,rgba(164,8,23,.26),transparent 38%),radial-gradient(ellipse at 5% 100%,rgba(90,0,12,.2),transparent 34%),#08080a}
+.hero-reimagined:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px);background-size:82px 82px;mask-image:linear-gradient(90deg,transparent,#000 38%,#000 100%);pointer-events:none}
+.hero-layout{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(420px,.98fr);align-items:center;gap:22px}
+.hero-content{max-width:670px}.hero-reimagined .display{font-size:clamp(3.6rem,7.2vw,6.8rem);line-height:.99;letter-spacing:-.075em}
+.hero-reimagined .display span{display:block;color:#ed5963;text-shadow:0 0 48px rgba(181,18,27,.2)}
+.hero-reimagined .hero-copy{font-size:16px;max-width:530px;color:#bbb8bd}
+.hero-reimagined .hero-proof{display:flex;align-items:center;gap:12px;margin-top:44px;color:#8d8990;font-size:9px;letter-spacing:.16em}
+.hero-proof .proof-line{width:32px;height:1px;background:#bd2631}.hero-proof .proof-dot{width:4px;height:4px;border-radius:50%;background:#e85b64}
+.hero-visual{position:relative;min-height:510px;display:grid;place-items:center;perspective:1000px}
+.network-motion{width:100%;max-width:610px;min-height:470px;position:relative;border:1px solid rgba(255,255,255,.1);background:radial-gradient(ellipse at 50% 45%,rgba(154,8,25,.18),transparent 53%),linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.008));box-shadow:0 35px 110px rgba(0,0,0,.42),inset 0 0 70px rgba(181,18,27,.05);overflow:hidden;transform:rotateY(-5deg) rotateX(2deg)}
+.network-motion:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 78%,rgba(225,59,71,.14) 84%,transparent 90%);animation:heroHalo 22s linear infinite}
+.network-motion:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.045) 50%,transparent 65%);transform:translateX(-100%);animation:networkScan 7s ease-in-out infinite;pointer-events:none}
+.network-svg{position:absolute;inset:7% 3% 5%;width:94%;height:88%;overflow:visible}
+.network-link{stroke:rgba(255,255,255,.17);stroke-width:1.2;stroke-dasharray:3 7}
+.network-beam{fill:none;stroke:url(#networkLine);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:9 15;opacity:.88;animation:networkFlow 2.8s linear infinite}
+.network-node-ring{fill:rgba(15,15,18,.92);stroke:rgba(255,255,255,.38);stroke-width:1.2;filter:drop-shadow(0 0 12px rgba(181,18,27,.35))}
+.network-node-icon{width:24px;height:24px;display:grid;place-items:center;color:#ff8b92}
+.network-node-label{font:700 9px 'DM Sans',sans-serif;letter-spacing:1.5px;fill:#c9c2c6}
+.network-motion-top{position:absolute;z-index:3;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;color:#8f8589;font-size:8px;letter-spacing:.16em}
+.network-motion-top span:first-child{color:#e9a0a4}.network-motion-top i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e44c57;margin-right:7px;box-shadow:0 0 10px #e44c57}
+.network-status-card{position:absolute;z-index:4;left:24px;bottom:24px;display:flex;align-items:center;gap:11px;padding:13px 16px;background:rgba(10,10,12,.86);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(15px);box-shadow:0 15px 45px rgba(0,0,0,.35)}
+.network-status-card>span:nth-child(2){display:grid;gap:4px}.network-status-card b{font:700 9px Manrope;letter-spacing:.1em}.network-status-card small{font-size:8px;color:#a9a1a6}.network-status-card>svg{color:#e45b63}
+.status-pulse{width:7px;height:7px;border-radius:50%;background:#e64d59;box-shadow:0 0 14px #e64d59}
+.network-coordinate{position:absolute;z-index:3;right:24px;bottom:30px;color:#766e73;font-size:7px;letter-spacing:.15em}.network-coordinate span{color:#e45b63}
+.manifesto-section{background:linear-gradient(180deg,#0b0b0d,#101012)}
+.visual-panel{min-height:460px;background:radial-gradient(circle at 50% 50%,rgba(181,18,27,.24),transparent 42%),linear-gradient(135deg,#171114,#0b0b0d);isolation:isolate}
+.visual-panel:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,rgba(255,255,255,.08) 50%,transparent 50.2%),linear-gradient(transparent 49.8%,rgba(255,255,255,.08) 50%,transparent 50.2%);background-size:55px 55px;mask-image:radial-gradient(circle,#000,transparent 72%);z-index:-1}
+.visual-panel:before{width:270px;height:270px;border-color:rgba(235,92,102,.35);box-shadow:0 0 0 38px rgba(255,255,255,.018),0 0 0 78px rgba(255,255,255,.012),0 0 75px rgba(181,18,27,.12)}
+.manifesto-symbol{width:220px;height:220px;color:#ef5b65;filter:drop-shadow(0 0 30px rgba(218,40,52,.3));animation:markFloat 7s ease-in-out infinite}
+.visual-caption{letter-spacing:.22em}
+@keyframes networkFlow{to{stroke-dashoffset:-48}}
+@keyframes markFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(3deg)}}
+@media(max-width:980px){.hero-layout{grid-template-columns:1fr;gap:28px}.hero-content{max-width:760px}.hero-visual{min-height:450px}.network-motion{max-width:700px}.hero-reimagined{padding-top:145px}.split{gap:45px}}
+@media(max-width:760px){.hero-reimagined{min-height:auto;padding:145px 0 90px}.hero-layout{gap:18px}.hero-reimagined .display{font-size:clamp(3.15rem,13vw,5.2rem)}.hero-visual{min-height:380px}.network-motion{min-height:370px;transform:none}.network-svg{inset:10% 0 8%;width:100%;height:82%}.network-status-card{left:14px;bottom:42px;padding:10px}.network-coordinate{right:12px;bottom:15px}.network-motion-top{left:14px;right:14px;font-size:7px}.brand-symbol{width:37px;height:37px}.brand-wordmark{font-size:17px}.manifesto-symbol{width:180px;height:180px}}
+@media(max-width:480px){.hero-reimagined .hero-proof{flex-wrap:wrap;line-height:1.7}.hero-visual{min-height:330px}.network-motion{min-height:330px}.network-status-card small{font-size:7px}.network-coordinate{font-size:6px}.network-node-label{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.network-beam,.manifesto-symbol{animation:none!important}}
