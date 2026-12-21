@@ -55,6 +55,9 @@ export async function POST(request: Request) {
     let body: Record<string, unknown>;
     try { body = JSON.parse(rawBody) as Record<string, unknown>; }
     catch { return NextResponse.json({ error: "Invalid form data. Please try again." }, { status: 400 }); }
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json({ error: "Invalid form data. Please try again." }, { status: 400 });
+    }
     const name = String(body.name || "").trim();
     const email = String(body.email || "").trim().toLowerCase();
     const phone = String(body.phone || "").trim();
