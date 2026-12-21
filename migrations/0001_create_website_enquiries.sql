@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS website_enquiries (
   service TEXT NOT NULL DEFAULT '' CHECK(length(service) <= 100),
   message TEXT NOT NULL CHECK(length(message) BETWEEN 10 AND 4000),
   status TEXT NOT NULL DEFAULT 'new' CHECK(status IN ('new','in_progress','resolved','spam')),
+  notification_status TEXT NOT NULL DEFAULT 'pending' CHECK(notification_status IN ('pending','sent','failed')),
   received_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
 
