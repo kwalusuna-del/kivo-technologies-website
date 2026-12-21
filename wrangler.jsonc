@@ -21,5 +21,13 @@
       "database_id": "5081bd69-1c86-43eb-9861-319c9acc6930",
       "migrations_dir": "migrations"
     }
+  ],
+  "send_email": [
+    {
+      "name": "CONTACT_EMAIL",
+      "allowed_sender_addresses": [
+        "info@kivotechnologies.co.ke"
+      ]
+    }
   ]
 }
