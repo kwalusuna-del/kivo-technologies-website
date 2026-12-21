@@ -9,11 +9,10 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "wrangler deploy",
+    "deploy": "npm run cf:build && wrangler deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "cf:build": "opennextjs-cloudflare build",
-    "qa": "node scripts/qa.mjs",
-    "cf:typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+    "qa": "node scripts/qa.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.18.2",
