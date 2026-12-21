@@ -61,7 +61,7 @@ check("sitemap includes contact and networking portfolio", () => assert.match(si
 check("LLM discovery file lists real contact address", () => assert.match(llms, /info@kivotechnologies\.co\.ke/));
 check("contact page has required validated fields", () => assert.match(contact, /name="name" required/) && assert.match(contact, /name="email" type="email" required/) && assert.match(contact, /name="message" required/));
 check("contact form posts to its server route", () => assert.match(contact, /fetch\("\/api\/contact"/));
-check("contact API validates origin and input bounds", () => assert.match(contactApi, /allowedOrigins/) && assert.match(contactApi, /message\.length > 4000/));
+check("contact API validates origin and input bounds", () => assert.match(contactApi, /allowedOrigins/) && assert.match(contactApi, /requestOrigin/) && assert.match(contactApi, /message\.length > 4000/));
 check("contact API has honeypot and D1 persistence", () => assert.match(contactApi, /body\.website/) && assert.match(contactApi, /CONTACTS_DB/) && assert.match(contactApi, /INSERT INTO website_enquiries/));
 check("D1 database binding is configured", () => assert.match(wrangler, /CONTACTS_DB/) && assert.match(wrangler, /5081bd69-1c86-43eb-9861-319c9acc6930/));
 check("Cloudflare email notification binding is configured", () => assert.match(wrangler, /send_email/) && assert.match(wrangler, /CONTACT_EMAIL/));
