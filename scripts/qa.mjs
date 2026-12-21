@@ -32,8 +32,11 @@ const og = read("app/opengraph-image.tsx");
 const css = read("app/globals.css");
 const migration = read("migrations/0001_create_website_enquiries.sql");
 const headers = read("public/_headers");
+const readme = read("README.md");
 
 check("Cloudflare production build script exists", () => assert.ok(pkg.scripts["cf:build"]));
+check("deploy command builds before publishing", () => assert.match(pkg.scripts.deploy, /cf:build/) && assert.match(pkg.scripts.deploy, /wrangler deploy/));
+check("README documents the real contact delivery path", () => assert.match(readme, /Cloudflare D1/) && assert.match(readme, /Cloudflare Email Service/) && assert.doesNotMatch(readme, /CONTACT_WEBHOOK_URL/));
 check("repeatable QA script is registered", () => assert.equal(pkg.scripts.qa, "node scripts/qa.mjs"));
 check("local Cloudflare bindings are enabled in Next dev", () => assert.match(nextConfig, /initOpenNextCloudflareForDev/));
 check("local Worker preview script is available", () => assert.match(pkg.scripts.preview, /opennextjs-cloudflare preview/));
