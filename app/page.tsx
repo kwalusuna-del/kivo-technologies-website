@@ -6,7 +6,7 @@ import { NetworkMotion } from "@/components/network-motion";
 import { BrandSymbol } from "@/components/brand-symbol";
 import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = createPageMetadata("Technology Solutions in Kenya", "KIVO Technologies builds software, business systems, IT solutions and fibre and network infrastructure for businesses in Kenya.", "/");
+export const metadata = createPageMetadata("KIVO Technologies | Technology Solutions in Kenya", "KIVO Technologies is a Kenya-based technology company delivering software development, business systems, IT support, fibre-optic infrastructure and network engineering.", "/");
 
 const services=[
   {icon:Code2,title:"Digital & Web Solutions",desc:"Purpose-built websites, web applications and digital platforms that make your next idea useful, visible and ready to grow.",href:"/services/digital-solutions",number:"01"},
