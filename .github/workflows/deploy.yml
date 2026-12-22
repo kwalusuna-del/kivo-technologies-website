@@ -31,7 +31,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: 8d4824588a9d116e66503902570a502c
-          command: deploy
+          command: npm run deploy
 
       - name: Explain skipped deployment
         if: ${{ env.CLOUDFLARE_API_TOKEN == '' }}
